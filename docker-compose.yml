@@ -1,0 +1,17 @@
+# docker-compose.yml
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"           # host:container
+    volumes:
+      - .:/app
+      - /app/node_modules      # ← important: anonymous volume so container's node_modules wins
+    command: npm run dev
+    environment:
+      - NODE_ENV=development
+    # Helps Vite detect file changes faster in some environments
+    tty: true
